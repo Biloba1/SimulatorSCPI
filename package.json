@@ -1,0 +1,18 @@
+{
+  "name": "simulateur-scpi-bpce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bloc Gutenberg – Simulateur SCPI BPCE",
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "packages-update": "wp-scripts packages-update"
+  },
+  "dependencies": {
+    "recharts": "^2.12.0"
+  },
+  "devDependencies": {
+    "@wordpress/env": "^10.39.0",
+    "@wordpress/scripts": "^30.0.0"
+  }
+}

@@ -1,0 +1,396 @@
+/* ============================================================
+   Variables BPCE
+   ============================================================ */
+:root {
+  --bpce-violet:       #A0569A;
+  --bpce-violet-dark:  #7A3D76;
+  --bpce-violet-light: #C478BF;
+  --bpce-violet-bg:    #F8F4F8;
+  --bpce-bleu:         #6B8BAF;
+  --bpce-bleu-light:   #EAF0F7;
+  --bpce-bg:           #F5F5F5;
+  --bpce-white:        #FFFFFF;
+  --bpce-text:         #2C2C2C;
+  --bpce-text-light:   #666666;
+  --bpce-border:       #E0E0E0;
+  --bpce-green:        #4CAF50;
+  --bpce-orange:       #FF9800;
+  --bpce-radius:       8px;
+  --bpce-shadow:       0 2px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================================
+   Conteneur principal
+   ============================================================ */
+.bpce-sim {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--bpce-text);
+  background: var(--bpce-white);
+  border-radius: var(--bpce-radius);
+  box-shadow: var(--bpce-shadow);
+  overflow: hidden;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.bpce-sim__header {
+  background: linear-gradient(135deg, var(--bpce-violet) 0%, var(--bpce-bleu) 100%);
+  padding: 36px 44px;
+  color: var(--bpce-white);
+}
+
+.bpce-sim__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+  color: var(--bpce-white);
+}
+
+.bpce-sim__subtitle {
+  font-size: 15px;
+  margin: 0;
+  opacity: 0.88;
+}
+
+/* ============================================================
+   Formulaire
+   ============================================================ */
+.bpce-sim__form {
+  padding: 36px 44px;
+  background: var(--bpce-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.bpce-sim__step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bpce-sim__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bpce-text);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* ============================================================
+   Boutons de sélection
+   ============================================================ */
+.bpce-sim__btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bpce-sim__btn {
+  padding: 10px 22px;
+  border: 2px solid var(--bpce-border);
+  border-radius: var(--bpce-radius);
+  background: var(--bpce-white);
+  color: var(--bpce-text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+  line-height: 1.4;
+}
+
+.bpce-sim__btn:hover {
+  border-color: var(--bpce-violet);
+  color: var(--bpce-violet);
+}
+
+.bpce-sim__btn.active {
+  background: var(--bpce-violet);
+  border-color: var(--bpce-violet);
+  color: var(--bpce-white);
+  box-shadow: 0 2px 10px rgba(160, 86, 154, 0.35);
+}
+
+/* Badge SCPI Malraux */
+.bpce-sim__badge {
+  display: inline-block;
+  padding: 8px 18px;
+  background: var(--bpce-violet);
+  color: var(--bpce-white);
+  border-radius: var(--bpce-radius);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   Slider durée
+   ============================================================ */
+.bpce-sim__slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, var(--bpce-violet), var(--bpce-bleu));
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+.bpce-sim__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bpce-violet);
+  border: 3px solid var(--bpce-white);
+  box-shadow: 0 2px 6px rgba(160, 86, 154, 0.5);
+  cursor: pointer;
+}
+
+.bpce-sim__slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bpce-violet);
+  border: 3px solid var(--bpce-white);
+  box-shadow: 0 2px 6px rgba(160, 86, 154, 0.5);
+  cursor: pointer;
+}
+
+.bpce-sim__slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--bpce-text-light);
+}
+
+/* ============================================================
+   Input montant
+   ============================================================ */
+.bpce-sim__input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+
+.bpce-sim__input {
+  padding: 12px 16px;
+  border: 2px solid var(--bpce-border);
+  border-radius: var(--bpce-radius);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--bpce-text);
+  background: var(--bpce-white);
+  width: 220px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.bpce-sim__input:focus {
+  border-color: var(--bpce-violet);
+}
+
+.bpce-sim__input-suffix {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--bpce-text-light);
+}
+
+.bpce-sim__error {
+  font-size: 13px;
+  color: #E53935;
+  margin: 0;
+}
+
+/* ============================================================
+   Zone résultats
+   ============================================================ */
+.bpce-sim__results {
+  padding: 0 44px 44px;
+  background: var(--bpce-white);
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.bpce-sim__section-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--bpce-text);
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--bpce-violet);
+  display: inline-block;
+}
+
+/* ============================================================
+   KPIs
+   ============================================================ */
+.bpce-sim__kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  padding-top: 36px;
+}
+
+.bpce-sim__kpi {
+  background: var(--bpce-bg);
+  border-radius: var(--bpce-radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--bpce-border);
+}
+
+.bpce-sim__kpi--primary {
+  background: var(--bpce-violet);
+  border-color: var(--bpce-violet);
+}
+
+.bpce-sim__kpi--primary .bpce-sim__kpi-label,
+.bpce-sim__kpi--primary .bpce-sim__kpi-value {
+  color: var(--bpce-white);
+}
+
+.bpce-sim__kpi--fiscal {
+  border-color: var(--bpce-orange);
+  background: #FFF8EE;
+}
+
+.bpce-sim__kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bpce-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bpce-sim__kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--bpce-text);
+  line-height: 1.2;
+}
+
+.bpce-sim__kpi-value--gain {
+  color: var(--bpce-green);
+}
+
+.bpce-sim__kpi-sub {
+  font-size: 12px;
+  color: var(--bpce-text-light);
+}
+
+/* ============================================================
+   Graphique
+   ============================================================ */
+.bpce-sim__graph {
+  /* le ResponsiveContainer gère la hauteur */
+}
+
+/* ============================================================
+   Tableau
+   ============================================================ */
+.bpce-sim__table-scroll {
+  overflow-x: auto;
+  border-radius: var(--bpce-radius);
+  border: 1px solid var(--bpce-border);
+}
+
+.bpce-sim__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.bpce-sim__table th {
+  background: var(--bpce-violet);
+  color: var(--bpce-white);
+  padding: 12px 16px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.bpce-sim__table th:first-child {
+  text-align: left;
+}
+
+.bpce-sim__table td {
+  padding: 10px 16px;
+  text-align: right;
+  border-bottom: 1px solid var(--bpce-border);
+  color: var(--bpce-text);
+  white-space: nowrap;
+}
+
+.bpce-sim__table td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.bpce-sim__table tbody tr:hover {
+  background: var(--bpce-bleu-light);
+}
+
+.bpce-sim__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.bpce-sim__table-total {
+  font-weight: 700;
+  color: var(--bpce-violet) !important;
+}
+
+/* ============================================================
+   Disclaimer
+   ============================================================ */
+.bpce-sim__disclaimer {
+  background: var(--bpce-violet-bg);
+  border-left: 4px solid var(--bpce-violet);
+  border-radius: 0 var(--bpce-radius) var(--bpce-radius) 0;
+  padding: 16px 20px;
+}
+
+.bpce-sim__disclaimer p {
+  font-size: 12px;
+  color: var(--bpce-text-light);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 640px) {
+  .bpce-sim__header,
+  .bpce-sim__form,
+  .bpce-sim__results {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .bpce-sim__title {
+    font-size: 22px;
+  }
+
+  .bpce-sim__kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bpce-sim__input {
+    width: 100%;
+  }
+
+  .bpce-sim__input-wrap {
+    width: 100%;
+  }
+}
