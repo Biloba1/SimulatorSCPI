@@ -1,17 +1,20 @@
-import { useState, useMemo, useEffect } from '@wordpress/element';
-import { SCPI_CONFIG, Secteur, Mode } from '../lib/config';
+import { useState, useMemo } from '@wordpress/element';
+import { SCPI_CONFIG } from '../lib/config';
+import { versementsParAn } from '../lib/calculs';
 import { calculer } from '../lib/calculs';
+import type { SCPI, Mode, FrequenceEpargne } from '../lib/config';
 import ResultKPIs  from './ResultKPIs';
 import ResultGraph from './ResultGraph';
-import ResultTable from './ResultTable';
 import Disclaimer  from './Disclaimer';
 import '../styles/simulateur.css';
 
-type Categorie = 'rendement' | 'defiscalisation';
+const SCPIS: SCPI[] = [ 'comete', 'activimmo' ];
 
-const SECTEURS_RENDEMENT: Secteur[] = [ 'bureaux', 'commerces', 'activites' ];
+function sliderPct( value: number, min: number, max: number ): string {
+  return `${ Math.round( ( ( value - min ) / ( max - min ) ) * 100 ) }%`;
+}
 
-function formatEur( n: number ): string {
+function fmt( n: number ): string {
   return new Intl.NumberFormat( 'fr-FR', {
     style:                'currency',
     currency:             'EUR',
@@ -20,192 +23,286 @@ function formatEur( n: number ): string {
 }
 
 export default function Simulateur() {
-  const [ categorie, setCategorie ] = useState<Categorie | null>( null );
-  const [ secteur,   setSecteur   ] = useState<Secteur   | null>( null );
-  const [ mode,      setMode      ] = useState<Mode       | null>( null );
-  const [ duree,     setDuree     ] = useState<number>( 10 );
-  const [ montant,   setMontant   ] = useState<number>( 0 );
+  const [ scpi,     setScpi     ] = useState<SCPI>( 'comete' );
+  const [ mode,     setMode     ] = useState<Mode>( 'nue-propriete' );
+  const [ duree,    setDuree    ] = useState<number>( 15 );
+  const [ montant,  setMontant  ] = useState<number>( 5000 );
+  const [ taux,     setTaux     ] = useState<number>( 0.049 );
+  const [ epargne,  setEpargne  ] = useState<number>( 750 );
+  const [ freq,     setFreq     ] = useState<FrequenceEpargne>( 'semestrielle' );
 
-  const config     = secteur ? SCPI_CONFIG[ secteur ]         : null;
-  const modeConfig = config && mode ? config.modes[ mode ]    : null;
+  const config = SCPI_CONFIG[ scpi ];
 
-  // Reset secteur & mode quand la catégorie change
-  useEffect( () => {
-    if ( categorie === 'defiscalisation' ) {
-      setSecteur( 'malraux' );
-    } else {
-      setSecteur( null );
-    }
-    setMode( null );
-  }, [ categorie ] );
-
-  // Reset mode quand le secteur change
-  useEffect( () => {
-    setMode( null );
-  }, [ secteur ] );
-
-  // Recalibrer durée et montant quand modeConfig change
-  useEffect( () => {
-    if ( modeConfig ) {
-      setDuree( ( prev ) =>
-        Math.max( modeConfig.dureeMin, Math.min( prev, modeConfig.dureeMax ) )
-      );
-      setMontant( ( prev ) =>
-        prev < modeConfig.montantMin ? modeConfig.montantMin : prev
-      );
-    }
-  }, [ modeConfig ] );
-
-  const resultat = useMemo( () => {
-    if ( ! secteur || ! mode || ! modeConfig || ! config ) return null;
-    if ( montant < modeConfig.montantMin )                   return null;
-    return calculer(
-      secteur,
-      mode,
-      montant,
-      duree,
-      config.tauxDistribution,
-      !! config.isMalraux,
-    );
-  }, [ secteur, mode, montant, duree, config, modeConfig ] );
+  const resultat = useMemo( () =>
+    calculer( scpi, mode, montant, duree, taux, epargne, freq ),
+    [ scpi, mode, montant, duree, taux, epargne, freq ],
+  );
 
   return (
-    <div className="bpce-sim">
+    <div className="ald-sim">
+      <Disclaimer />
 
-      {/* Header */}
-      <div className="bpce-sim__header">
-        <h2 className="bpce-sim__title">Simulateur SCPI</h2>
-        <p className="bpce-sim__subtitle">Estimez la performance de votre investissement</p>
-      </div>
+      <div className="ald-sim__body">
 
-      {/* Formulaire */}
-      <div className="bpce-sim__form">
+        {/* ===== PANNEAU GAUCHE : MON PROJET ===== */}
+        <div className="ald-sim__panel">
+          <h2 className="ald-sim__panel-title">MON PROJET</h2>
 
-        {/* Étape 1 : Type de SCPI */}
-        <div className="bpce-sim__step">
-          <span className="bpce-sim__label">Type de SCPI</span>
-          <div className="bpce-sim__btn-group">
-            <button
-              className={ `bpce-sim__btn ${ categorie === 'rendement' ? 'active' : '' }` }
-              onClick={ () => setCategorie( 'rendement' ) }
-            >
-              SCPI de Rendement
-            </button>
-            <button
-              className={ `bpce-sim__btn ${ categorie === 'defiscalisation' ? 'active' : '' }` }
-              onClick={ () => setCategorie( 'defiscalisation' ) }
-            >
-              SCPI de Défiscalisation
-            </button>
-          </div>
-        </div>
-
-        {/* Étape 2 : Secteur (rendement uniquement) */}
-        { categorie === 'rendement' && (
-          <div className="bpce-sim__step">
-            <span className="bpce-sim__label">Secteur</span>
-            <div className="bpce-sim__btn-group">
-              { SECTEURS_RENDEMENT.map( ( s ) => (
-                <button
+          {/* SCPI */}
+          <div className="ald-sim__section">
+            <div className="ald-sim__field-label">
+              SCPI <span className="ald-info">ⓘ</span>
+            </div>
+            <div className="ald-sim__radio-group">
+              { SCPIS.map( ( s ) => (
+                <label
                   key={ s }
-                  className={ `bpce-sim__btn ${ secteur === s ? 'active' : '' }` }
-                  onClick={ () => setSecteur( s ) }
+                  className={ `ald-sim__radio-label ${ scpi === s ? 'active' : '' }` }
+                  onClick={ () => setScpi( s ) }
                 >
+                  <input type="radio" name="scpi" readOnly checked={ scpi === s } />
+                  <span className="ald-sim__radio-dot" />
                   { SCPI_CONFIG[ s ].label }
-                </button>
+                </label>
+              ) ) }
+            </div>
+
+            {/* Cartes info SCPI */}
+            <div className="ald-sim__scpi-cards">
+              <div className="ald-sim__scpi-card">
+                <div className="ald-sim__card-icon">📋</div>
+                <div className="ald-sim__card-title">Prix de souscription</div>
+                <div className="ald-sim__card-value">{ config.prixSouscription } € par part</div>
+              </div>
+              <div className="ald-sim__scpi-card">
+                <div className="ald-sim__card-icon">📅</div>
+                <div className="ald-sim__card-title">Début de jouissance</div>
+                <div className="ald-sim__card-value">{ config.debutJouissance }</div>
+              </div>
+              <div className="ald-sim__scpi-card">
+                <div className="ald-sim__card-icon">💰</div>
+                <div className="ald-sim__card-title">Valeur de retrait</div>
+                <div className="ald-sim__card-value">
+                  { config.valeurRetrait.toLocaleString( 'fr-FR', { minimumFractionDigits: 2 } ) } € par part
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mode d'investissement */}
+          <div className="ald-sim__section">
+            <div className="ald-sim__field-label">Investissement</div>
+            <div className="ald-sim__radio-group">
+              { ( [ 'pleine-propriete', 'nue-propriete' ] as Mode[] ).map( ( m ) => (
+                <label
+                  key={ m }
+                  className={ `ald-sim__radio-label ${ mode === m ? 'active' : '' }` }
+                  onClick={ () => setMode( m ) }
+                >
+                  <input type="radio" name="mode" readOnly checked={ mode === m } />
+                  <span className="ald-sim__radio-dot" />
+                  { m === 'pleine-propriete' ? 'En pleine propriété' : 'En nue propriété' }
+                  <span className="ald-info">ⓘ</span>
+                </label>
               ) ) }
             </div>
           </div>
-        ) }
 
-        { /* Badge SCPI Malraux */ }
-        { categorie === 'defiscalisation' && (
-          <div className="bpce-sim__step">
-            <span className="bpce-sim__label">SCPI sélectionnée</span>
-            <div className="bpce-sim__badge">SCPI Malraux</div>
-          </div>
-        ) }
-
-        {/* Étape 3 : Mode d'investissement */}
-        { secteur && (
-          <div className="bpce-sim__step">
-            <span className="bpce-sim__label">Mode d'investissement</span>
-            <div className="bpce-sim__btn-group">
-              <button
-                className={ `bpce-sim__btn ${ mode === 'pleine-propriete' ? 'active' : '' }` }
-                onClick={ () => setMode( 'pleine-propriete' ) }
-              >
-                Pleine propriété
-              </button>
-              <button
-                className={ `bpce-sim__btn ${ mode === 'nue-propriete' ? 'active' : '' }` }
-                onClick={ () => setMode( 'nue-propriete' ) }
-              >
-                Nue-propriété
-              </button>
+          {/* Durée du démembrement (nue-propriété uniquement) */}
+          { mode === 'nue-propriete' && (
+            <div className="ald-sim__section">
+              <div className="ald-sim__field-header">
+                <div className="ald-sim__field-label">
+                  Durée du démembrement <span className="ald-info">ⓘ</span>
+                </div>
+                <div className="ald-sim__value-badge">{ duree } ans</div>
+              </div>
+              <input
+                type="range"
+                className="ald-sim__slider"
+                min={ config.dureeMin }
+                max={ config.dureeMax }
+                step={ 1 }
+                value={ duree }
+                style={ { '--slider-pct': sliderPct( duree, config.dureeMin, config.dureeMax ) } as React.CSSProperties }
+                onChange={ ( e ) => setDuree( Number( e.target.value ) ) }
+              />
+              <div className="ald-sim__slider-labels">
+                <span>{ config.dureeMin } an</span>
+                <span>{ config.dureeMax } ans</span>
+              </div>
             </div>
-          </div>
-        ) }
+          ) }
 
-        {/* Étape 4 : Durée */}
-        { modeConfig && (
-          <div className="bpce-sim__step">
-            <span className="bpce-sim__label">
-              Durée d'investissement&nbsp;: <strong>{ duree } an{ duree > 1 ? 's' : '' }</strong>
-            </span>
+          {/* Montant de l'investissement */}
+          <div className="ald-sim__section">
+            <div className="ald-sim__field-header">
+              <div className="ald-sim__field-label">
+                Montant de l'investissement <span className="ald-info">ⓘ</span>
+              </div>
+              <div className="ald-sim__input-inline">
+                <input
+                  type="number"
+                  value={ montant }
+                  min={ config.montantMin }
+                  max={ config.montantMax }
+                  step={ 500 }
+                  onChange={ ( e ) => setMontant( Number( e.target.value ) ) }
+                />
+                <span>€</span>
+              </div>
+            </div>
             <input
               type="range"
-              min={ modeConfig.dureeMin }
-              max={ modeConfig.dureeMax }
-              step={ 1 }
-              value={ duree }
-              onChange={ ( e ) => setDuree( Number( e.target.value ) ) }
-              className="bpce-sim__slider"
+              className="ald-sim__slider"
+              min={ config.montantMin }
+              max={ config.montantMax }
+              step={ 500 }
+              value={ montant }
+              style={ { '--slider-pct': sliderPct( montant, config.montantMin, config.montantMax ) } as React.CSSProperties }
+              onChange={ ( e ) => setMontant( Number( e.target.value ) ) }
             />
-            <div className="bpce-sim__slider-labels">
-              <span>{ modeConfig.dureeMin } an{ modeConfig.dureeMin > 1 ? 's' : '' }</span>
-              <span>{ modeConfig.dureeMax } ans</span>
+            <div className="ald-sim__slider-labels">
+              <span>{ fmt( config.montantMin ) }</span>
+              <span>{ fmt( config.montantMax ) }</span>
             </div>
           </div>
-        ) }
 
-        {/* Étape 5 : Montant */}
-        { modeConfig && (
-          <div className="bpce-sim__step">
-            <span className="bpce-sim__label">
-              Montant investi (minimum { formatEur( modeConfig.montantMin ) })
-            </span>
-            <div className="bpce-sim__input-wrap">
-              <input
-                type="number"
-                min={ modeConfig.montantMin }
-                step={ 1000 }
-                value={ montant }
-                onChange={ ( e ) => setMontant( Number( e.target.value ) ) }
-                className="bpce-sim__input"
-              />
-              <span className="bpce-sim__input-suffix">€</span>
+          {/* Hypothèse de rendement */}
+          <div className="ald-sim__section">
+            <div className="ald-sim__field-header">
+              <div className="ald-sim__field-label">
+                Hypothèse de rendement <span className="ald-info">ⓘ</span>
+              </div>
+              <div className="ald-sim__value-badge">{ ( taux * 100 ).toFixed( 1 ) }%</div>
             </div>
-            { montant < modeConfig.montantMin && montant > 0 && (
-              <p className="bpce-sim__error">
-                Montant minimum : { formatEur( modeConfig.montantMin ) }
-              </p>
+            <input
+              type="range"
+              className="ald-sim__slider"
+              min={ config.tauxMin }
+              max={ config.tauxMax }
+              step={ 0.001 }
+              value={ taux }
+              style={ { '--slider-pct': sliderPct( taux, config.tauxMin, config.tauxMax ) } as React.CSSProperties }
+              onChange={ ( e ) => setTaux( Number( e.target.value ) ) }
+            />
+            <div className="ald-sim__taux-markers">
+              <span>{ ( taux * 100 ).toFixed( 1 ) }%</span>
+              <span className="official">
+                { ( config.tauxDistributionOfficiel * 100 ).toFixed( 1 ) }% (source ASPIM)
+              </span>
+            </div>
+            <p className="ald-sim__rendement-note">
+              L'objectif de distribution non garanti de la { config.label } de{ ' ' }
+              { ( config.tauxDistributionOfficiel * 100 ).toFixed( 0 ) }% est net de frais de
+              gestion et brut de fiscalité. Ces objectifs sont basés sur des projections et des
+              simulations de la société de gestion. Aucune garantie que ce placement soit rentable.
+            </p>
+          </div>
+
+          {/* === MES OPTIONS === */}
+          <div className="ald-sim__section-title">MES OPTIONS</div>
+          <p className="ald-sim__text-note">
+            L'achat de parts de SCPI grâce au réinvestissement des dividendes ou aux versements
+            programmés expose le souscripteur aux mêmes frais (notamment la commission de
+            souscription) et aux mêmes risques qu'un achat de parts en direct. De plus, mêmes
+            réinvestis, les dividendes restent assujettis à l'impôt sur le revenu.
+          </p>
+
+          {/* Épargne programmée */}
+          <div className="ald-sim__section">
+            <div className="ald-sim__field-header">
+              <div className="ald-sim__field-label">
+                Épargne programmée <span className="ald-info">ⓘ</span>
+              </div>
+              <div className="ald-sim__input-inline">
+                <input
+                  type="number"
+                  value={ epargne }
+                  min={ 0 }
+                  max={ 10_000 }
+                  step={ 50 }
+                  onChange={ ( e ) => setEpargne( Number( e.target.value ) ) }
+                />
+                <span>€</span>
+              </div>
+            </div>
+            <div className="ald-sim__tabs">
+              { ( [ 'mensuelle', 'trimestrielle', 'semestrielle' ] as FrequenceEpargne[] ).map( ( f ) => (
+                <button
+                  key={ f }
+                  className={ `ald-sim__tab ${ freq === f ? 'active' : '' }` }
+                  onClick={ () => setFreq( f ) }
+                >
+                  { f.charAt( 0 ).toUpperCase() + f.slice( 1 ) }
+                </button>
+              ) ) }
+            </div>
+            <input
+              type="range"
+              className="ald-sim__slider"
+              min={ 0 }
+              max={ 10_000 }
+              step={ 50 }
+              value={ epargne }
+              style={ { '--slider-pct': sliderPct( epargne, 0, 10_000 ) } as React.CSSProperties }
+              onChange={ ( e ) => setEpargne( Number( e.target.value ) ) }
+            />
+            <div className="ald-sim__slider-labels">
+              <span>0 €</span>
+              <span>10 000 €</span>
+            </div>
+            { epargne > 0 && (
+              <div className="ald-sim__text-note">
+                Soit { versementsParAn( freq ) } versement{ versementsParAn( freq ) > 1 ? 's' : '' } de{ ' ' }
+                { fmt( epargne ) } par an — { fmt( epargne * versementsParAn( freq ) * duree ) } sur{ ' ' }
+                { duree } ans.
+              </div>
             ) }
           </div>
-        ) }
+
+          {/* === RISQUES === */}
+          <div className="ald-sim__section-title">RISQUES</div>
+          <div className="ald-sim__section">
+            <div className="ald-sim__risk-scale">
+              { [ 1, 2, 3, 4, 5, 6, 7 ].map( ( n ) => (
+                <div
+                  key={ n }
+                  className={
+                    `ald-sim__risk-item ${ n === config.risque
+                      ? 'current'
+                      : n < config.risque ? 'active' : '' }`
+                  }
+                >
+                  { n }
+                </div>
+              ) ) }
+            </div>
+            <div className="ald-sim__risk-labels">
+              <span>Risque faible</span>
+              <span>Risque élevé</span>
+            </div>
+            <p className="ald-sim__text-note">
+              Indicateur synthétique de risque et de performance (SRRI) : { config.risque } / 7.
+              Les données historiques ne préjugent pas des performances futures.
+            </p>
+          </div>
+        </div>
+
+        {/* ===== PANNEAU DROIT : MES RÉSULTATS ===== */}
+        <div className="ald-sim__panel">
+          <h2 className="ald-sim__panel-title">
+            MES RÉSULTATS <span className="ald-info">ⓘ</span>
+          </h2>
+          <p className="ald-sim__text-note" style={ { marginTop: -10 } }>
+            L'ensemble de ces résultats sont sur la base d'une simulation et ne sont pas garantis.
+          </p>
+
+          <ResultKPIs resultat={ resultat } duree={ duree } />
+          <ResultGraph annees={ resultat.annees } duree={ duree } />
+        </div>
 
       </div>
-
-      {/* Résultats */}
-      { resultat && (
-        <div className="bpce-sim__results">
-          <ResultKPIs  resultat={ resultat } mode={ mode! } />
-          <ResultGraph annees={ resultat.annees } mode={ mode! } isMalraux={ !! config?.isMalraux } />
-          <ResultTable annees={ resultat.annees } mode={ mode! } isMalraux={ !! config?.isMalraux } />
-          <Disclaimer />
-        </div>
-      ) }
-
     </div>
   );
 }

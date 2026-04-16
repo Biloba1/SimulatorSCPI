@@ -1,57 +1,53 @@
-export type Secteur = 'bureaux' | 'commerces' | 'activites' | 'malraux';
-export type Mode    = 'pleine-propriete' | 'nue-propriete';
-
-export interface ModeConfig {
-  dureeMin:   number;
-  dureeMax:   number;
-  montantMin: number;
-}
+export type SCPI             = 'comete' | 'activimmo';
+export type Mode             = 'pleine-propriete' | 'nue-propriete';
+export type FrequenceEpargne = 'mensuelle' | 'trimestrielle' | 'semestrielle';
 
 export interface SCPIConfig {
-  label:             string;
-  categorie:         'rendement' | 'defiscalisation';
-  tauxDistribution:  number;
-  isMalraux?:        boolean;
-  modes:             Record<Mode, ModeConfig>;
+  label:                    string;
+  prixSouscription:         number;   // € / part
+  valeurRetrait:            number;   // € / part
+  debutJouissance:          string;
+  tauxDistributionOfficiel: number;   // taux annoncé (ex: 6 %)
+  tauxDistributionDefaut:   number;   // pré-sélection slider (ex: 4,9 %)
+  tauxMin:                  number;
+  tauxMax:                  number;
+  dureeMin:                 number;   // démembrement min (ans)
+  dureeMax:                 number;
+  montantMin:               number;
+  montantMax:               number;
+  risque:                   number;   // SRI 1-7
 }
 
-export const SCPI_CONFIG: Record<Secteur, SCPIConfig> = {
-  bureaux: {
-    label:            'Bureaux',
-    categorie:        'rendement',
-    tauxDistribution: 0.05,
-    modes: {
-      'pleine-propriete': { dureeMin: 3,  dureeMax: 20, montantMin: 1000 },
-      'nue-propriete':    { dureeMin: 1,  dureeMax: 20, montantMin: 2000 },
-    },
+export const SCPI_CONFIG: Record<SCPI, SCPIConfig> = {
+  comete: {
+    label:                    'SCPI Comète',
+    prixSouscription:         150,
+    valeurRetrait:            225,
+    debutJouissance:          'Premier jour du 3ème mois suivant la souscription',
+    tauxDistributionOfficiel: 0.06,
+    tauxDistributionDefaut:   0.049,
+    tauxMin:                  0.01,
+    tauxMax:                  0.10,
+    dureeMin:                 3,
+    dureeMax:                 20,
+    montantMin:               1500,
+    montantMax:               500_000,
+    risque:                   3,
   },
-  commerces: {
-    label:            'Commerces',
-    categorie:        'rendement',
-    tauxDistribution: 0.03,
-    modes: {
-      'pleine-propriete': { dureeMin: 2,  dureeMax: 20, montantMin: 3000 },
-      'nue-propriete':    { dureeMin: 4,  dureeMax: 20, montantMin: 4000 },
-    },
-  },
-  activites: {
-    label:            'Activités',
-    categorie:        'rendement',
-    tauxDistribution: 0.04,
-    modes: {
-      'pleine-propriete': { dureeMin: 1,  dureeMax: 20, montantMin: 5000 },
-      'nue-propriete':    { dureeMin: 3,  dureeMax: 20, montantMin: 6000 },
-    },
-  },
-  malraux: {
-    label:            'SCPI Malraux',
-    categorie:        'defiscalisation',
-    tauxDistribution: 0.02,
-    isMalraux:        true,
-    modes: {
-      'pleine-propriete': { dureeMin: 5,  dureeMax: 20, montantMin: 7000 },
-      'nue-propriete':    { dureeMin: 5,  dureeMax: 20, montantMin: 8000 },
-    },
+  activimmo: {
+    label:                    'SCPI Activimmo',
+    prixSouscription:         204,
+    valeurRetrait:            193.80,
+    debutJouissance:          'Premier jour du 2ème mois suivant la souscription',
+    tauxDistributionOfficiel: 0.0564,
+    tauxDistributionDefaut:   0.049,
+    tauxMin:                  0.01,
+    tauxMax:                  0.10,
+    dureeMin:                 3,
+    dureeMax:                 20,
+    montantMin:               1000,
+    montantMax:               500_000,
+    risque:                   3,
   },
 };
 
@@ -61,6 +57,3 @@ export const TAUX_REVALORISATION = 0.01;
 /** Décote nue-propriété : 2 % par an de démembrement, plafonnée à 35 % */
 export const DECOTE_PAR_AN = 0.02;
 export const DECOTE_MAX    = 0.35;
-
-/** Réduction fiscale loi Malraux : 30 % étalée sur 4 ans */
-export const TAUX_REDUCTION_MALRAUX = 0.30;

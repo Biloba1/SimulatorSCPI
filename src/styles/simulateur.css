@@ -1,396 +1,632 @@
 /* ============================================================
-   Variables BPCE
+   Variables Alderan
    ============================================================ */
 :root {
-  --bpce-violet:       #A0569A;
-  --bpce-violet-dark:  #7A3D76;
-  --bpce-violet-light: #C478BF;
-  --bpce-violet-bg:    #F8F4F8;
-  --bpce-bleu:         #6B8BAF;
-  --bpce-bleu-light:   #EAF0F7;
-  --bpce-bg:           #F5F5F5;
-  --bpce-white:        #FFFFFF;
-  --bpce-text:         #2C2C2C;
-  --bpce-text-light:   #666666;
-  --bpce-border:       #E0E0E0;
-  --bpce-green:        #4CAF50;
-  --bpce-orange:       #FF9800;
-  --bpce-radius:       8px;
-  --bpce-shadow:       0 2px 16px rgba(0, 0, 0, 0.08);
+  --ald-teal:        #2BBFB8;
+  --ald-teal-dark:   #1FA89F;
+  --ald-teal-light:  #E3F7F5;
+  --ald-navy:        #1B3A5C;
+  --ald-navy-light:  #2C4F76;
+  --ald-bg:          #F3F5F9;
+  --ald-white:       #FFFFFF;
+  --ald-text:        #2C3A4A;
+  --ald-text-light:  #6B7B8D;
+  --ald-border:      #DDE3EC;
+  --ald-radius:      8px;
+  --ald-shadow:      0 2px 16px rgba(0, 0, 0, 0.07);
+}
+
+/* ============================================================
+   Disclaimer (top banner)
+   ============================================================ */
+.ald-disclaimer {
+  background: #F8F9FB;
+  border-left: 4px solid var(--ald-teal);
+  padding: 14px 20px;
+  font-size: 12px;
+  color: var(--ald-text-light);
+  line-height: 1.7;
+  border-radius: 0 var(--ald-radius) var(--ald-radius) 0;
+  margin-bottom: 20px;
+}
+
+.ald-disclaimer strong {
+  color: var(--ald-text);
 }
 
 /* ============================================================
    Conteneur principal
    ============================================================ */
-.bpce-sim {
+.ald-sim {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: var(--bpce-text);
-  background: var(--bpce-white);
-  border-radius: var(--bpce-radius);
-  box-shadow: var(--bpce-shadow);
-  overflow: hidden;
-  max-width: 960px;
+  color: var(--ald-text);
+  max-width: 1140px;
   margin: 0 auto;
+  padding: 0;
+  font-size: 14px;
 }
 
 /* ============================================================
-   Header
+   Grille deux colonnes
    ============================================================ */
-.bpce-sim__header {
-  background: linear-gradient(135deg, var(--bpce-violet) 0%, var(--bpce-bleu) 100%);
-  padding: 36px 44px;
-  color: var(--bpce-white);
+.ald-sim__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
 }
 
-.bpce-sim__title {
-  font-size: 28px;
-  font-weight: 700;
-  margin: 0 0 8px;
-  letter-spacing: -0.5px;
-  color: var(--bpce-white);
-}
-
-.bpce-sim__subtitle {
-  font-size: 15px;
-  margin: 0;
-  opacity: 0.88;
+@media (max-width: 860px) {
+  .ald-sim__body {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ============================================================
-   Formulaire
+   Panneaux gauche / droite
    ============================================================ */
-.bpce-sim__form {
-  padding: 36px 44px;
-  background: var(--bpce-bg);
+.ald-sim__panel {
+  background: var(--ald-white);
+  border-radius: var(--ald-radius);
+  box-shadow: var(--ald-shadow);
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 22px;
 }
 
-.bpce-sim__step {
+.ald-sim__panel-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ald-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ald-border);
+}
+
+/* ============================================================
+   Sections de champ
+   ============================================================ */
+.ald-sim__section {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.bpce-sim__label {
+.ald-sim__field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ald-sim__field-label {
   font-size: 13px;
   font-weight: 700;
-  color: var(--bpce-text);
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-}
-
-/* ============================================================
-   Boutons de sélection
-   ============================================================ */
-.bpce-sim__btn-group {
+  color: var(--ald-text);
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 5px;
 }
 
-.bpce-sim__btn {
-  padding: 10px 22px;
-  border: 2px solid var(--bpce-border);
-  border-radius: var(--bpce-radius);
-  background: var(--bpce-white);
-  color: var(--bpce-text);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
-  line-height: 1.4;
+.ald-info {
+  color: var(--ald-teal);
+  font-weight: 400;
+  font-size: 13px;
+  cursor: default;
 }
 
-.bpce-sim__btn:hover {
-  border-color: var(--bpce-violet);
-  color: var(--bpce-violet);
+/* Badge valeur (ex: "15 ans", "4.9%") */
+.ald-sim__value-badge {
+  background: var(--ald-bg);
+  border: 1.5px solid var(--ald-border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ald-navy);
+  white-space: nowrap;
 }
 
-.bpce-sim__btn.active {
-  background: var(--bpce-violet);
-  border-color: var(--bpce-violet);
-  color: var(--bpce-white);
-  box-shadow: 0 2px 10px rgba(160, 86, 154, 0.35);
+/* Champ saisie montant inline */
+.ald-sim__input-inline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ald-bg);
+  border: 1.5px solid var(--ald-border);
+  border-radius: 6px;
+  padding: 4px 10px;
 }
 
-/* Badge SCPI Malraux */
-.bpce-sim__badge {
-  display: inline-block;
-  padding: 8px 18px;
-  background: var(--bpce-violet);
-  color: var(--bpce-white);
-  border-radius: var(--bpce-radius);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-/* ============================================================
-   Slider durée
-   ============================================================ */
-.bpce-sim__slider {
-  width: 100%;
-  height: 6px;
-  -webkit-appearance: none;
-  appearance: none;
-  background: linear-gradient(to right, var(--bpce-violet), var(--bpce-bleu));
-  border-radius: 3px;
+.ald-sim__input-inline input {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ald-navy);
+  width: 80px;
   outline: none;
-  cursor: pointer;
+  text-align: right;
 }
 
-.bpce-sim__slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--bpce-violet);
-  border: 3px solid var(--bpce-white);
-  box-shadow: 0 2px 6px rgba(160, 86, 154, 0.5);
-  cursor: pointer;
-}
-
-.bpce-sim__slider::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--bpce-violet);
-  border: 3px solid var(--bpce-white);
-  box-shadow: 0 2px 6px rgba(160, 86, 154, 0.5);
-  cursor: pointer;
-}
-
-.bpce-sim__slider-labels {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--bpce-text-light);
+.ald-sim__input-inline span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ald-navy);
 }
 
 /* ============================================================
-   Input montant
+   Radio buttons
    ============================================================ */
-.bpce-sim__input-wrap {
+.ald-sim__radio-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ald-sim__radio-label {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: fit-content;
-}
-
-.bpce-sim__input {
-  padding: 12px 16px;
-  border: 2px solid var(--bpce-border);
-  border-radius: var(--bpce-radius);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--bpce-text);
-  background: var(--bpce-white);
-  width: 220px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.bpce-sim__input:focus {
-  border-color: var(--bpce-violet);
-}
-
-.bpce-sim__input-suffix {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--bpce-text-light);
-}
-
-.bpce-sim__error {
+  cursor: pointer;
   font-size: 13px;
-  color: #E53935;
-  margin: 0;
+  color: var(--ald-text);
+}
+
+.ald-sim__radio-label input[type="radio"] {
+  display: none;
+}
+
+.ald-sim__radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--ald-border);
+  background: var(--ald-white);
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.ald-sim__radio-label.active .ald-sim__radio-dot {
+  border-color: var(--ald-teal);
+  background: var(--ald-teal);
+}
+
+.ald-sim__radio-dot::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ald-white);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.ald-sim__radio-label.active .ald-sim__radio-dot::after {
+  opacity: 1;
 }
 
 /* ============================================================
-   Zone résultats
+   Cartes info SCPI
    ============================================================ */
-.bpce-sim__results {
-  padding: 0 44px 44px;
-  background: var(--bpce-white);
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-}
-
-.bpce-sim__section-title {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--bpce-text);
-  margin: 0 0 16px;
-  padding-bottom: 8px;
-  border-bottom: 3px solid var(--bpce-violet);
-  display: inline-block;
-}
-
-/* ============================================================
-   KPIs
-   ============================================================ */
-.bpce-sim__kpis {
+.ald-sim__scpi-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
-  padding-top: 36px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 4px;
 }
 
-.bpce-sim__kpi {
-  background: var(--bpce-bg);
-  border-radius: var(--bpce-radius);
-  padding: 20px;
+.ald-sim__scpi-card {
+  background: var(--ald-bg);
+  border-radius: var(--ald-radius);
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border: 1px solid var(--bpce-border);
+  text-align: center;
 }
 
-.bpce-sim__kpi--primary {
-  background: var(--bpce-violet);
-  border-color: var(--bpce-violet);
+.ald-sim__card-icon {
+  font-size: 18px;
+  margin-bottom: 2px;
 }
 
-.bpce-sim__kpi--primary .bpce-sim__kpi-label,
-.bpce-sim__kpi--primary .bpce-sim__kpi-value {
-  color: var(--bpce-white);
-}
-
-.bpce-sim__kpi--fiscal {
-  border-color: var(--bpce-orange);
-  background: #FFF8EE;
-}
-
-.bpce-sim__kpi-label {
+.ald-sim__card-title {
   font-size: 11px;
+  color: var(--ald-text-light);
+  line-height: 1.3;
+}
+
+.ald-sim__card-value {
+  font-size: 12px;
   font-weight: 700;
-  color: var(--bpce-text-light);
+  color: var(--ald-navy);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   Slider
+   ============================================================ */
+.ald-sim__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    var(--ald-teal) 0%,
+    var(--ald-teal) var(--slider-pct, 50%),
+    var(--ald-border) var(--slider-pct, 50%),
+    var(--ald-border) 100%
+  );
+}
+
+.ald-sim__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ald-teal);
+  border: 3px solid var(--ald-white);
+  box-shadow: 0 1px 6px rgba(43, 191, 184, 0.45);
+  cursor: pointer;
+}
+
+.ald-sim__slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ald-teal);
+  border: 3px solid var(--ald-white);
+  box-shadow: 0 1px 6px rgba(43, 191, 184, 0.45);
+  cursor: pointer;
+}
+
+.ald-sim__slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ald-text-light);
+  margin-top: -4px;
+}
+
+/* Marqueurs taux (ex: 4.9% | 6.0%) */
+.ald-sim__taux-markers {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ald-text-light);
+  margin-top: 2px;
+}
+
+.ald-sim__taux-markers .official {
+  color: var(--ald-navy);
+  font-weight: 600;
+}
+
+/* Note rendement */
+.ald-sim__rendement-note {
+  font-size: 11px;
+  color: var(--ald-text-light);
+  line-height: 1.6;
+  margin-top: -4px;
+}
+
+/* ============================================================
+   Tabs épargne
+   ============================================================ */
+.ald-sim__tabs {
+  display: flex;
+  border: 1.5px solid var(--ald-border);
+  border-radius: 6px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.ald-sim__tab {
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--ald-white);
+  color: var(--ald-text-light);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ald-sim__tab + .ald-sim__tab {
+  border-left: 1.5px solid var(--ald-border);
+}
+
+.ald-sim__tab.active {
+  background: var(--ald-navy);
+  color: var(--ald-white);
+}
+
+/* ============================================================
+   Options / risques – texte descriptif
+   ============================================================ */
+.ald-sim__section-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ald-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 4px 0 0;
+}
+
+.ald-sim__text-note {
+  font-size: 12px;
+  color: var(--ald-text-light);
+  line-height: 1.65;
+}
+
+/* Indicateur de risque SRI 1-7 */
+.ald-sim__risk-scale {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.ald-sim__risk-item {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--ald-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ald-text-light);
+  flex-shrink: 0;
+}
+
+.ald-sim__risk-item.active {
+  background: var(--ald-navy);
+  color: var(--ald-white);
+}
+
+.ald-sim__risk-item.current {
+  background: var(--ald-teal);
+  color: var(--ald-white);
+  box-shadow: 0 2px 8px rgba(43, 191, 184, 0.4);
+}
+
+.ald-sim__risk-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--ald-text-light);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   Panneau droit : résultats
+   ============================================================ */
+
+/* Montant total investi */
+.ald-sim__montant-bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ald-sim__montant-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ald-text-light);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.bpce-sim__kpi-value {
-  font-size: 22px;
+.ald-sim__montant-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--ald-teal);
+  line-height: 1.1;
+}
+
+.ald-sim__parts {
+  font-size: 13px;
+  color: var(--ald-text-light);
+}
+
+/* Boutons CTA */
+.ald-sim__cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ald-sim__cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--ald-radius);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  border: 1.5px solid var(--ald-teal);
+  background: var(--ald-white);
+  color: var(--ald-teal);
+}
+
+.ald-sim__cta-btn:hover {
+  background: var(--ald-teal);
+  color: var(--ald-white);
+}
+
+/* Titre de section résultats */
+.ald-sim__result-section-title {
+  font-size: 13px;
   font-weight: 700;
-  color: var(--bpce-text);
+  color: var(--ald-navy);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--ald-border);
+}
+
+/* ============================================================
+   Graphique évolution
+   ============================================================ */
+.ald-sim__graph {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================================================
+   Donut capital potentiel
+   ============================================================ */
+.ald-sim__donut-bloc {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ald-sim__donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.ald-sim__donut-legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ald-sim__donut-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.ald-sim__donut-legend-label {
+  font-size: 12px;
+  color: var(--ald-text-light);
+  line-height: 1.3;
+}
+
+.ald-sim__donut-legend-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ald-navy);
+}
+
+/* ============================================================
+   Synthèse
+   ============================================================ */
+.ald-sim__synthese {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ald-sim__synth-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ald-sim__synth-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ald-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ald-sim__synth-tag {
+  background: var(--ald-bg);
+  border: 1.5px solid var(--ald-border);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ald-text-light);
+  letter-spacing: 0.3px;
+}
+
+.ald-sim__synth-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ald-navy);
   line-height: 1.2;
 }
 
-.bpce-sim__kpi-value--gain {
-  color: var(--bpce-green);
+/* Placeholder avant simulation */
+.ald-sim__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 24px;
+  color: var(--ald-text-light);
+  text-align: center;
 }
 
-.bpce-sim__kpi-sub {
-  font-size: 12px;
-  color: var(--bpce-text-light);
+.ald-sim__placeholder-icon {
+  font-size: 48px;
+  opacity: 0.3;
 }
 
-/* ============================================================
-   Graphique
-   ============================================================ */
-.bpce-sim__graph {
-  /* le ResponsiveContainer gère la hauteur */
-}
-
-/* ============================================================
-   Tableau
-   ============================================================ */
-.bpce-sim__table-scroll {
-  overflow-x: auto;
-  border-radius: var(--bpce-radius);
-  border: 1px solid var(--bpce-border);
-}
-
-.bpce-sim__table {
-  width: 100%;
-  border-collapse: collapse;
+.ald-sim__placeholder p {
   font-size: 14px;
-}
-
-.bpce-sim__table th {
-  background: var(--bpce-violet);
-  color: var(--bpce-white);
-  padding: 12px 16px;
-  text-align: right;
-  font-weight: 600;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.bpce-sim__table th:first-child {
-  text-align: left;
-}
-
-.bpce-sim__table td {
-  padding: 10px 16px;
-  text-align: right;
-  border-bottom: 1px solid var(--bpce-border);
-  color: var(--bpce-text);
-  white-space: nowrap;
-}
-
-.bpce-sim__table td:first-child {
-  text-align: left;
-  font-weight: 600;
-}
-
-.bpce-sim__table tbody tr:hover {
-  background: var(--bpce-bleu-light);
-}
-
-.bpce-sim__table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.bpce-sim__table-total {
-  font-weight: 700;
-  color: var(--bpce-violet) !important;
-}
-
-/* ============================================================
-   Disclaimer
-   ============================================================ */
-.bpce-sim__disclaimer {
-  background: var(--bpce-violet-bg);
-  border-left: 4px solid var(--bpce-violet);
-  border-radius: 0 var(--bpce-radius) var(--bpce-radius) 0;
-  padding: 16px 20px;
-}
-
-.bpce-sim__disclaimer p {
-  font-size: 12px;
-  color: var(--bpce-text-light);
   margin: 0;
-  line-height: 1.7;
 }
 
 /* ============================================================
    Responsive
    ============================================================ */
 @media (max-width: 640px) {
-  .bpce-sim__header,
-  .bpce-sim__form,
-  .bpce-sim__results {
-    padding-left: 20px;
-    padding-right: 20px;
+  .ald-sim__panel {
+    padding: 20px 16px;
   }
 
-  .bpce-sim__title {
+  .ald-sim__scpi-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .ald-sim__montant-value {
+    font-size: 28px;
+  }
+
+  .ald-sim__synth-value {
     font-size: 22px;
   }
 
-  .bpce-sim__kpis {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .bpce-sim__input {
-    width: 100%;
-  }
-
-  .bpce-sim__input-wrap {
-    width: 100%;
+  .ald-sim__donut-bloc {
+    flex-direction: column;
   }
 }

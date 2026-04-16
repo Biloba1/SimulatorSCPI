@@ -1,6 +1,7 @@
 import {
   ResponsiveContainer,
-  LineChart,
+  ComposedChart,
+  Bar,
   Line,
   XAxis,
   YAxis,
@@ -9,90 +10,82 @@ import {
   Legend,
 } from 'recharts';
 import type { AnneeData } from '../lib/calculs';
-import type { Mode } from '../lib/config';
 
 interface Props {
-  annees:    AnneeData[];
-  mode:      Mode;
-  isMalraux: boolean;
+  annees: AnneeData[];
+  duree:  number;
 }
 
-const fmt = ( v: number ) =>
+const fmtK = ( v: number ) => {
+  if ( v === 0 ) return '0€';
+  if ( v >= 1000 ) return `${ Math.round( v / 1000 ) }k€`;
+  return `${ v }€`;
+};
+
+const fmtEur = ( v: number ) =>
   new Intl.NumberFormat( 'fr-FR', {
     style:                'currency',
     currency:             'EUR',
     maximumFractionDigits: 0,
   } ).format( v );
 
-export default function ResultGraph( { annees, mode, isMalraux }: Props ) {
+export default function ResultGraph( { annees, duree }: Props ) {
+  // N'afficher qu'une étiquette tous les 2 ans
   const data = annees.map( ( a ) => ( {
-    name:             `An ${a.annee}`,
-    'Valeur totale':  a.valeurTotale,
-    'Valeur des parts': a.valeurParts,
-    ...( mode === 'pleine-propriete' ? { 'Cumul revenus': a.cumulRevenus } : {} ),
-    ...( isMalraux                   ? { 'Avantage fiscal': a.avantFiscal } : {} ),
+    name:             a.annee % 2 === 1 || a.annee === duree
+      ? `${ a.annee } an${ a.annee > 1 ? 's' : '' }`
+      : '',
+    annee:            a.annee,
+    'Montant investi':  a.montantInvesti - a.epargneCumulee,
+    'Épargne programmée': a.epargneCumulee,
+    'Capital potentiel':  a.capitalPotentiel,
   } ) );
 
   return (
-    <div className="bpce-sim__graph">
-      <h3 className="bpce-sim__section-title">Évolution de l'investissement</h3>
-      <ResponsiveContainer width="100%" height={ 320 }>
-        <LineChart data={ data } margin={ { top: 10, right: 30, left: 20, bottom: 10 } }>
-          <CartesianGrid strokeDasharray="3 3" stroke="#E0E0E0" />
+    <div className="ald-sim__graph">
+      <div className="ald-sim__result-section-title">
+        ÉVOLUTION DE L'INVESTISSEMENT <span className="ald-info">ⓘ</span>
+      </div>
+      <ResponsiveContainer width="100%" height={ 240 }>
+        <ComposedChart data={ data } margin={ { top: 6, right: 10, left: 0, bottom: 0 } }>
+          <CartesianGrid strokeDasharray="3 3" stroke="#E0E6EE" vertical={ false } />
           <XAxis
             dataKey="name"
-            tick={ { fontSize: 12, fill: '#666666' } }
+            tick={ { fontSize: 10, fill: '#6B7B8D' } }
+            axisLine={ false }
+            tickLine={ false }
           />
           <YAxis
-            tickFormatter={ fmt }
-            tick={ { fontSize: 11, fill: '#666666' } }
-            width={ 90 }
+            tickFormatter={ fmtK }
+            tick={ { fontSize: 10, fill: '#6B7B8D' } }
+            axisLine={ false }
+            tickLine={ false }
+            width={ 50 }
           />
-          <Tooltip formatter={ ( value: number ) => [ fmt( value ), '' ] } />
-          <Legend />
-
-          {/* Valeur totale – violet BPCE */}
+          <Tooltip
+            formatter={ ( value: number, name: string ) => [ fmtEur( value ), name ] }
+            contentStyle={ {
+              fontSize:     12,
+              borderRadius: 6,
+              border:       '1px solid #DDE3EC',
+            } }
+          />
+          <Legend
+            iconType="circle"
+            iconSize={ 8 }
+            wrapperStyle={ { fontSize: 11, paddingTop: 8 } }
+          />
+          <Bar dataKey="Montant investi"     stackId="a" fill="#C8D8E8" radius={ [ 0, 0, 4, 4 ] } />
+          <Bar dataKey="Épargne programmée"  stackId="a" fill="#8FBCDB" radius={ [ 4, 4, 0, 0 ] } />
           <Line
             type="monotone"
-            dataKey="Valeur totale"
-            stroke="#A0569A"
-            strokeWidth={ 3 }
+            dataKey="Capital potentiel"
+            stroke="#2BBFB8"
+            strokeWidth={ 2.5 }
             dot={ false }
-            activeDot={ { r: 6 } }
+            activeDot={ { r: 5, fill: '#2BBFB8' } }
           />
-
-          {/* Valeur des parts – bleu BPCE */}
-          <Line
-            type="monotone"
-            dataKey="Valeur des parts"
-            stroke="#6B8BAF"
-            strokeWidth={ 2 }
-            strokeDasharray="5 5"
-            dot={ false }
-          />
-
-          {/* Cumul revenus – vert */}
-          { mode === 'pleine-propriete' && (
-            <Line
-              type="monotone"
-              dataKey="Cumul revenus"
-              stroke="#4CAF50"
-              strokeWidth={ 2 }
-              dot={ false }
-            />
-          ) }
-
-          {/* Avantage fiscal Malraux – orange */}
-          { isMalraux && (
-            <Line
-              type="monotone"
-              dataKey="Avantage fiscal"
-              stroke="#FF9800"
-              strokeWidth={ 2 }
-              dot={ false }
-            />
-          ) }
-        </LineChart>
+        </ComposedChart>
       </ResponsiveContainer>
     </div>
   );
